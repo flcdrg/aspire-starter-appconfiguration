@@ -7,11 +7,20 @@ var builder = WebApplication.CreateBuilder(args);
 // Add service defaults & Aspire client integrations.
 builder.AddServiceDefaults();
 
-builder.AddAzureAppConfiguration("appconfig");
+builder.AddAzureAppConfiguration("appconfig", configureOptions: options =>
+{
+    options.ConfigureRefresh(refreshOptions =>
+    {
+        refreshOptions.RegisterAll();
+        refreshOptions.SetRefreshInterval(TimeSpan.FromSeconds(5));
+    });
+});
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddAzureAppConfiguration();
 
 builder.Services.AddOutputCache();
 
@@ -23,6 +32,8 @@ builder.Services.AddHttpClient<WeatherApiClient>(client =>
     });
 
 var app = builder.Build();
+
+app.UseAzureAppConfiguration();
 
 if (!app.Environment.IsDevelopment())
 {

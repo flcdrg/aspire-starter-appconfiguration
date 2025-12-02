@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\aspire-starter-appconfiguration.ServiceDefaults\aspire-starter-appconfiguration.ServiceDefaults.csproj" />
     <PackageReference Include="Aspire.Microsoft.Extensions.Configuration.AzureAppConfiguration" Version="13.0.1" />
+    <PackageReference Include="Microsoft.Azure.AppConfiguration.AspNetCore" Version="8.4.0" />
         <PackageReference Include="Microsoft.Extensions.Configuration.AzureAppConfiguration" Version="8.4.0" />
 
   </ItemGroup>
