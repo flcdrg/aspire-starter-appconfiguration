@@ -1,4 +1,5 @@
 using aspire_starter_appconfiguration.Web;
+using Aspire.Microsoft.Extensions.Configuration.AzureAppConfiguration;
 using aspire_starter_appconfiguration.Web.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,10 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add service defaults & Aspire client integrations.
 builder.AddServiceDefaults();
 
-builder.Configuration.AddAzureAppConfiguration(options =>
-{
-    options.Connect(builder.Configuration.GetConnectionString("appconfig"));
-});
+builder.AddAzureAppConfiguration("appconfig");
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
