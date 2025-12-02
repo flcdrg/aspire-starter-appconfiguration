@@ -1,7 +1,26 @@
 ﻿@page "/"
 
+@inject IConfiguration Configuration
+
 <PageTitle>Home</PageTitle>
 
 <h1>Hello, world!</h1>
 
-Welcome to your new app.
+@if (!string.IsNullOrWhiteSpace(message))
+{
+    <div class="alert alert-info">@message</div>
+}
+else
+{
+    <div class="alert alert-info">Welcome to your new app.</div>
+}
+
+@code {
+    private string? message;
+
+    protected override void OnInitialized()
+    {
+        var configured = Configuration["Message"];
+        message = string.IsNullOrWhiteSpace(configured) ? null : configured;
+    }
+}
